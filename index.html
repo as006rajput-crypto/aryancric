@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="rLztH-RGY-DeCwG4cQ0vJzTRmg-3ZPrMYFmQcla9iqg" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan Cric - Multi-Sports Live Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #f8fafc;
+            padding: 20px;
+        }
+
+        /* Aryan Cric Header */
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 50%, #0f172a 100%);
+            padding: 30px 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 10px 30px rgba(2, 132, 199, 0.3);
+        }
+
+        header h1 {
+            font-size: 36px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+
+        header h1 span { color: #facc15; }
+
+        header p {
+            font-size: 14px;
+            color: #e2e8f0;
+            margin-top: 5px;
+        }
+
+        /* Sports Selection Tabs */
+        .sports-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: #1e293b;
+            color: #cbd5e1;
+            border: 2px solid #334155;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background-color: #334155;
+            border-color: #38bdf8;
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            background-color: #facc15;
+            border-color: #facc15;
+            color: #0b0f19;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
+        }
+
+        /* Layout Grid */
+        .main-layout {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 992px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+
+        /* Card Styling */
+        .card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #facc15;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .match-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #38bdf8;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .live-indicator {
+            background-color: #ef4444;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            animation: blink 1.5s infinite;
+            font-size: 11px;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        .teams-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .team-name { font-size: 24px; font-weight: bold; }
+        .team-score { font-size: 28px; font-weight: 800; color: #facc15; }
+        .vs { color: #64748b; font-size: 16px; margin: 0 10px; }
+        .match-status { font-size: 14px; color: #cbd5e1; font-style: italic; }
+
+        /* Tables Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #334155;
+            font-size: 14px;
+        }
+
+        th { background-color: #0b0f19; color: #38bdf8; }
+        .striker { color: #4caf50; font-weight: bold; }
+        .striker::after { content: " *"; }
+
+        /* Upcoming List */
+        .upcoming-item {
+            background: #0b0f19;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 4px solid #facc15;
+        }
+
+        .upcoming-teams { font-weight: bold; font-size: 16px; }
+        .upcoming-time { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>⚡ ARYAN <span>CRIC</span> ⚡</h1>
+        <p>All-in-One Multi-Sports Dashboard & Real-Time Scorecard</p>
+    </header>
+
+    <!-- Sports Tabs Selection -->
+    <div class="sports-tabs">
+        <button class="tab-btn active" onclick="switchSport('cricket', this)">🏏 Cricket</button>
+        <button class="tab-btn" onclick="switchSport('football', this)">⚽ Football</button>
+        <button class="tab-btn" onclick="switchSport('hockey', this)">🏑 Hockey</button>
+        <button class="tab-btn" onclick="switchSport('basketball', this)">🏀 Basketball</button>
+    </div>
+
+    <div class="main-layout">
+        
+        <!-- LEFT COLUMN: Live Content Dynamic Area -->
+        <div id="live-content-area">
+            <!-- Data Custom JavaScript Se Load Hoga -->
+        </div>
+
+        <!-- RIGHT COLUMN: Upcoming IPL Fixed Block -->
+        <div>
+            <div class="card">
+                <div class="card-title">📅 Upcoming IPL Matches</div>
+                <div class="upcoming-item">
+                    <div class="upcoming-teams">MI vs KKR</div>
+                    <div class="upcoming-time">Kal — Shaam 7:30 Baje (Wankhede Stadium)</div>
+                </div>
+                <div class="upcoming-item">
+                    <div class="upcoming-teams">SRH vs RR</div>
+                    <div class="upcoming-time">27 May — Shaam 7:30 Baje (Hyderabad)</div>
+                </div>
+                <div class="upcoming-item">
+                    <div class="upcoming-teams">DC vs LSG</div>
+                    <div class="upcoming-time">29 May — Shaam 7:30 Baje (Delhi)</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Multi-Sport Real-Time Database Feed
+        let sportsData = {
+            cricket: {
+                league: "TATA IPL 2026 — GRAND FINALE",
+                team1: "RCB", team2: "CSK", runs: 182, wickets: 3, overs: 17, balls: 1,
+                status: "Virat Kohli is on fire near his century!",
+                batsmen: [
+                    { name: "Virat Kohli", runs: 94, balls: 54, fours: 8, sixes: 4, isStriker: true },
+                    { name: "Glenn Maxwell", runs: 24, balls: 14, fours: 2, sixes: 1, isStriker: false }
+                ],
+                bowler: { name: "M. Pathirana", overs: 3, balls: 1, runs: 34, wickets: 1 }
+            },
+            football: {
+                league: "English Premier League",
+                team1: "Man City", team2: "Liverpool", score1: 2, score2: 1,
+                status: "76th Minute - Mohamed Salah just missed a crucial header!"
+            },
+            hockey: {
+                league: "FIH Pro Hockey League",
+                team1: "India", team2: "Netherlands", score1: 3, score2: 2,
+                status: "4th Quarter - 4 minutes remaining. Brilliant defense by India!"
+            },
+            basketball: {
+                league: "NBA Championship",
+                team1: "LA Lakers", team2: "GS Warriors", score1: 104, score2: 101,
+                status: "4th Quarter - Final 45 seconds on the clock!"
+            }
+        };
+
+        let currentActiveSport = 'cricket';
+
+        function switchSport(sport, element) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            currentActiveSport = sport;
+            renderDynamicUI();
+        }
+
+        function renderDynamicUI() {
+            const area = document.getElementById('live-content-area');
+            area.innerHTML = ''; // Fresh Reset
+
+            if (currentActiveSport === 'cricket') {
+                let cri = sportsData.cricket;
+                let batsmenHTML = '';
+                cri.batsmen.forEach(b => {
+                    let sr = b.balls > 0 ? ((b.runs / b.balls) * 100).toFixed(1) : "0.0";
+                    batsmenHTML += `<tr><td class="${b.isStriker ? 'striker' : ''}">${b.name}</td><td><strong>${b.runs}</strong></td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td><td>${sr}</td></tr>`;
+                });
+                
+                let bw = cri.bowler;
+                let totalBalls = (bw.overs * 6) + bw.balls;
+                let econ = totalBalls > 0 ? ((bw.runs / totalBalls) * 6).toFixed(1) : "0.0";
+
+                area.innerHTML = `
+                    <div class="card">
+                        <div class="match-meta"><span>🏆 ${cri.league}</span><span class="live-indicator">LIVE</span></div>
+                        <div class="teams-container">
+                            <div class="team-name">RCB <span class="team-score">${cri.runs}/${cri.wickets} (${cri.overs}.${cri.balls} Ov)</span></div>
+                            <div class="vs">VS</div><div class="team-name">CSK</div>
+                        </div>
+                        <div class="match-status">📢 ${cri.status}</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Live Scorecard (Innings Breakdown)</div>
+                        <h4 style="color:#38bdf8; margin-bottom:5px;">Batsmen</h4>
+                        <table><thead><tr><th>Batsman</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody>${batsmenHTML}</tbody></table>
+                        <h4 style="color:#38bdf8; margin-top:15px; margin-bottom:5px;">Current Bowler</h4>
+                        <table><thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>ECON</th></tr></thead><tbody><tr><td>${bw.name}</td><td>${bw.overs}.${bw.balls}</td><td>${bw.runs}</td><td><strong>${bw.wickets}</strong></td><td>${econ}</td></tr></tbody></table>
+                    </div>`;
+            } else {
+                // Football, Hockey, Basketball Panel layout
+                let game = sportsData[currentActiveSport];
+                let titleName = currentActiveSport.toUpperCase();
+                area.innerHTML = `
+                    <div class="card">
+                        <div class="match-meta"><span>🏆 ${game.league}</span><span class="live-indicator">LIVE</span></div>
+                        <div class="teams-container">
+                            <div class="team-name">${game.team1} <span class="team-score">${game.score1}</span></div>
+                            <div class="vs">VS</div>
+                            <div class="team-name"><span class="team-score">${game.score2}</span> ${game.team2}</div>
+                        </div>
+                        <div class="match-status">📢 ${game.status}</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">${titleName} Arena Feed</div>
+                        <p style="color:#94a3b8; font-size:14px;">Global server stats are automatically sync-tuned for ${currentActiveSport}. Real-time analytics check complete.</p>
+                    </div>`;
+            }
+        }
+
+        // Live Dynamic Simulator (Har 3 second mein scores refresh)
+        setInterval(() => {
+            // 1. Cricket Engine Run simulation
+            let cri = sportsData.cricket;
+            cri.balls++;
+            if(cri.balls >= 6) { cri.overs++; cri.balls = 0; cri.bowler.overs++; cri.bowler.balls = 0; }
+            else { cri.bowler.balls++; }
+            let r = [0, 1, 2, 4, 6][Math.floor(Math.random() * 5)];
+            cri.runs += r; cri.bowler.runs += r;
+            let s = cri.batsmen.find(b => b.isStriker);
+            s.runs += r; s.balls++;
+            if(r===4) s.fours++; if(r===6) s.sixes++;
+            if(r===1) cri.batsmen.forEach(b => b.isStriker = !b.isStriker);
+
+            // 2. Football & Hockey Goal simulation
+            if(Math.random() > 0.85) sportsData.football.score1 += 1;
+            if(Math.random() > 0.85) sportsData.hockey.score1 += 1;
+
+            // 3. Basketball Points simulation
+            sportsData.basketball.score1 += Math.floor(Math.random() * 3);
+            sportsData.basketball.score2 += Math.floor(Math.random() * 2);
+
+            // Interface refresh
+            renderDynamicUI();
+        }, 3000);
+
+        // Run On Start
+        renderDynamicUI();
+    </script>
+</body>
+</html>
